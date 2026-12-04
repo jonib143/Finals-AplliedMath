@@ -207,7 +207,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalPosition: {x: 0, y: 5, z: -15}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -269,14 +269,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba09889a0c8a50d4ca034bda3689c9fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  offset: {x: 0, y: -5, z: -10}
+  offset: {x: 0, y: 2, z: -5}
   smoothSpeed: 0.125
-  useConstraints: 1
-  xConstraint: {x: -100, y: 100}
-  yConstraint: {x: -50, y: 100}
   followX: 1
   followY: 1
   followZ: 0
+  useConstraints: 1
+  xConstraint: {x: -100, y: 100}
+  yConstraint: {x: -50, y: 100}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0
@@ -463,8 +463,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1548962866}
   - component: {fileID: 1548962865}
+  - component: {fileID: 1548962867}
   m_Layer: 0
-  m_Name: GameObject
+  m_Name: MeshGenerator
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -483,13 +484,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   material: {fileID: 2100000, guid: 106fe088a043891468d7fe3daef900db, type: 2}
+  playerMaterial: {fileID: 2100000, guid: dd8f7626202f5b7448b8b16826436c5e, type: 2}
+  invinciblePlayerMaterial: {fileID: 2100000, guid: 9b9b899a1e3ec9541bed1557b732bea5, type: 2}
+  groundMaterial: {fileID: 2100000, guid: 98853be03ffb36f43ab07792983fb37f, type: 2}
+  obstacleMaterial: {fileID: 2100000, guid: b84b6caf6bb5088408fdcbc135cc0556, type: 2}
+  instakillMaterial: {fileID: 2100000, guid: c1968d54ba767874d83b713d0bc1fdc0, type: 2}
+  enemyMaterial: {fileID: 2100000, guid: 29f4e583064a2b640b3e119bd395adfe, type: 2}
+  fireballMaterial: {fileID: 2100000, guid: 6fb06eb0ce7adc448b2426ca107cbe8b, type: 2}
+  fireballPowerupMaterial: {fileID: 2100000, guid: 020e48bca4c22834a882a6a0d3325fde, type: 2}
+  extraLifePowerupMaterial: {fileID: 2100000, guid: 27d739292fcbe0947adf54383028d05f, type: 2}
+  invincibilityPowerupMaterial: {fileID: 2100000, guid: 97f743ec9b56b3947b706d0643ecfc68, type: 2}
   instanceCount: 1
   width: 1
   height: 1
   depth: 1
+  sphereSegments: 12
   movementSpeed: 5
-  gravity: 9.8
+  airSpeedMultiplier: 0.5
+  jumpSpeed: 16
+  riseGravity: 40
+  fallGravity: 6
+  maxFallSpeed: 4
+  maxLives: 3
+  damageCooldown: 1.5
+  invincibilityDuration: 6
+  fireballDuration: 8
+  fireballInterval: 1.2
+  fireballSpeed: 12
+  fireballLifetime: 3
+  fireballSize: 0.5
   cameraFollow: {fileID: 330585548}
+  cullDotThreshold: 0.3
+  cullMaxRange: 45
   constantZPosition: 0
   minX: -50
   maxX: 50
@@ -498,6 +524,14 @@ MonoBehaviour:
   groundY: -20
   groundWidth: 200
   groundDepth: 1
+  presetObstacles:
+  - position: {x: -90, y: -19}
+    scale: {x: 1, y: 1, z: 1}
+  - position: {x: 90, y: -19}
+    scale: {x: 1, y: 1, z: 1}
+  presetInstakillPyramids: []
+  presetEnemies: []
+  presetPowerups: []
 --- !u!4 &1548962866
 Transform:
   m_ObjectHideFlags: 0
@@ -513,6 +547,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1548962867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1548962864}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14b6ff401fde0d243956b809c0208550, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelGizmoVisualizer
+  showGizmos: 1
+  showInPlayMode: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

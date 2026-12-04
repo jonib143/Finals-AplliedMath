@@ -1,6 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum BoxType
+{
+    Player,
+    Ground,
+    Obstacle,
+    Instakill,
+    Enemy,
+    Powerup,
+    Fireball
+}
+
 // A box with no rotation, described by a center and a size.
 public class AABBBounds
 {
@@ -11,12 +22,14 @@ public class AABBBounds
     public Vector3 Max { get; private set; }
     public int ID { get; private set; }
     public bool IsPlayer { get; private set; }
+    public BoxType Type { get; private set; }
     public Matrix4x4 Matrix { get; set; }
 
-    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false)
+    public AABBBounds(Vector3 center, Vector3 size, int id, bool isPlayer = false, BoxType type = BoxType.Obstacle)
     {
         ID = id;
         IsPlayer = isPlayer;
+        Type = type;
         UpdateBounds(center, size);
     }
 
@@ -61,10 +74,16 @@ public class CollisionManager : MonoBehaviour
     private readonly Dictionary<int, AABBBounds> _colliders = new Dictionary<int, AABBBounds>();
     private int nextID = 0;
 
-    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false)
+    public void Clear()
+    {
+        _colliders.Clear();
+        nextID = 0;
+    }
+
+    public int RegisterCollider(Vector3 center, Vector3 size, bool isPlayer = false, BoxType type = BoxType.Obstacle)
     {
         int id = nextID++;
-        _colliders[id] = new AABBBounds(center, size, id, isPlayer);
+        _colliders[id] = new AABBBounds(center, size, id, isPlayer, type);
         return id;
     }
 
@@ -108,6 +127,36 @@ public class CollisionManager : MonoBehaviour
             }
         }
         return collidingIds.Count > 0;
+    }
+
+    public bool CheckCollisionByTypes(int id, Vector3 newCenter, out List<int> collidingIds, params BoxType[] allowedTypes)
+    {
+        collidingIds = new List<int>();
+        if (!_colliders.TryGetValue(id, out AABBBounds current))
+            return false;
+
+        AABBBounds temp = new AABBBounds(newCenter, current.Size, -1);
+
+        foreach (var kvp in _colliders)
+        {
+            if (kvp.Key == id) continue;
+            if (!MatchesType(kvp.Value.Type, allowedTypes)) continue;
+
+            if (temp.Intersects(kvp.Value))
+            {
+                collidingIds.Add(kvp.Key);
+            }
+        }
+        return collidingIds.Count > 0;
+    }
+
+    private bool MatchesType(BoxType type, BoxType[] allowedTypes)
+    {
+        for (int i = 0; i < allowedTypes.Length; i++)
+        {
+            if (allowedTypes[i] == type) return true;
+        }
+        return false;
     }
 
     public Matrix4x4 GetMatrix(int id)
