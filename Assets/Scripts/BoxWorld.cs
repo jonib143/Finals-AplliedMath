@@ -185,7 +185,7 @@ public class BoxWorld
             }
 
             Vector3 proposed = new Vector3(nextX, enemy.position.y, enemy.position.z);
-            if (CollisionManager.Instance.CheckCollisionByTypes(enemy.id, proposed, out _, BoxType.Ground, BoxType.Obstacle, BoxType.Instakill))
+            if (CollisionManager.Instance.CheckCollisionByTypes(enemy.id, proposed, out _, BoxType.Obstacle, BoxType.Instakill))
             {
                 enemy.direction *= -1;
             }

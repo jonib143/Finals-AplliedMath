@@ -45,9 +45,9 @@ public class AABBBounds
     // Two boxes overlap unless one is fully to one side of the other on some axis.
     public bool Intersects(AABBBounds other)
     {
-        return !(Max.x < other.Min.x || Min.x > other.Max.x ||
-                 Max.y < other.Min.y || Min.y > other.Max.y ||
-                 Max.z < other.Min.z || Min.z > other.Max.z);
+        return !(Max.x <= other.Min.x || Min.x >= other.Max.x ||
+                 Max.y <= other.Min.y || Min.y >= other.Max.y ||
+                 Max.z <= other.Min.z || Min.z >= other.Max.z);
     }
 }
 

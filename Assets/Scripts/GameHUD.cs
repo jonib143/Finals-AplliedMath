@@ -1,26 +1,26 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 public class GameHUD : MonoBehaviour
 {
     [Header("references")]
     public EnhancedMeshGenerator gameManager;
     public TMP_Text timerText;
-    public TMP_Text hpText;
-    public Image hpFillImage;
+    public GameObject[] lifeCircles;
 
     [Header("timer settings")]
     public float roundDuration = 30f;
 
     private float remainingTime;
+    private int lastLives = -1;
     private bool hasReloaded;
 
     void Start()
     {
         remainingTime = roundDuration;
-        UpdateUI();
+        UpdateTimerUI();
+        UpdateLivesUI();
     }
 
     void Update()
@@ -31,35 +31,37 @@ public class GameHUD : MonoBehaviour
         if (remainingTime <= 0f)
         {
             remainingTime = 0f;
-            UpdateUI();
+            UpdateTimerUI();
             hasReloaded = true;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
             return;
         }
 
-        UpdateUI();
+        UpdateTimerUI();
+        UpdateLivesUI();
     }
 
-    private void UpdateUI()
+    private void UpdateTimerUI()
     {
         if (timerText != null)
         {
             timerText.text = $"Time: {Mathf.CeilToInt(remainingTime)}s";
         }
+    }
 
-        if (gameManager != null)
+    private void UpdateLivesUI()
+    {
+        if (gameManager == null || lifeCircles == null) return;
+
+        int lives = gameManager.PlayerLives;
+        if (lives == lastLives) return;
+
+        lastLives = lives;
+        for (int i = 0; i < lifeCircles.Length; i++)
         {
-            int lives = gameManager.PlayerLives;
-            int maxLives = gameManager.MaxLives;
-
-            if (hpText != null)
+            if (lifeCircles[i] != null)
             {
-                hpText.text = $"HP: {lives} / {maxLives}";
-            }
-
-            if (hpFillImage != null && maxLives > 0)
-            {
-                hpFillImage.fillAmount = (float)lives / maxLives;
+                lifeCircles[i].SetActive(i < lives);
             }
         }
     }
